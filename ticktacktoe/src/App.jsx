@@ -1,19 +1,72 @@
 // import { useState } from "react/cjs/react.production";
 import { useState } from "react";
 
+export default function Game(){
+  // 添加状态用于跟踪下一个玩家和落子地址
+  // const [xIsNext,setXIsNext] = useState(true);//不需要，可根据当前选定的序列计算
+  const [history,setHistory] = useState([Array(9).fill(null)]);
+  // 跟踪用户当前正在查看的新state变量
+  const [curMove,setCurMove] = useState(0);
+  const xIsNext = curMove%2 ===0;
+  // 渲染当前选定的着法
+  const curSquares = history[curMove];
+
+  function handlePlay(nextSquares){
+    const nextHistory = [...history.slice(0,curMove+1),nextSquares];
+    setHistory(nextHistory);
+    setCurMove(nextHistory.length-1);
+    // // 每次落子更新游戏方
+    // setXIsNext(!xIsNext);
+  }
+
+  // 跳转
+  function jumpTo(nextMove){
+    setCurMove(nextMove);
+    // 如果将其设置为偶数，还应该改变xIsNext
+    // setXIsNext(nextMove%2 === 0);
+
+  }
+
+  const moves = history.map((squares,move)=>{
+    // 将历史数据映射成用户可以点击的按钮列表
+    let description;
+    if(move>0){
+      description = 'Go to move #' + move;
+    }else{
+      description = "Go to game start"
+    }
+    return (
+      <li key={move}>
+        <button onClick={()=>jumpTo(move)}>{description}</button>
+      </li>
+    );
+    // 返回的列表没有对应唯一的索引，浏览器控制台报错
+    // 落子的索引是安全的，因为一定是按照123的顺序
+    // Each child in a list should have a unique "key" prop.
+  });
+  // board将调用该函数用于更新信息
+  return (
+    <div className="game">
+      <div className="game-board">
+        {/* 将board完全交给game来控制 */}
+        <Board xIsNext={xIsNext} squares={curSquares} onPlay={handlePlay}/>
+      </div>
+      <div className="game-info"><ol>{moves}</ol></div>
+    </div>
+  );
+}
+
 // 使用ESM中的默认导出，导出下面的组件,同时也代表下面的函数是该文件中的主要函数
 // 组件：返回标签的JS函数
-export default function Board() {
+function Board({xIsNext,squares,onPlay}) {
   // 需要九个这样的格子，但是组件必须返回单个JSX元素
 
-
-
   // 状态提升，便于通信和管理子组件
-  const [squares,setSquares] = useState(Array(9).fill(null));
+  // const [squares,setSquares] = useState(Array(9).fill(null));
   // 还需要将此组件向下传递给它渲染的每一个Square
   // 交替落子如何实现-->向父组件添加一个state,初始状态设置为true
   // 每次玩家落子时，该布尔值翻转用于确定下一个玩家-->添加在点击处理事件中
-  const [xIsNext,setXIsNext] = useState(true);
+  // const [xIsNext,setXIsNext] = useState(true);
 
   const winner = calcWin(squares);//返回X或者O
   let status;
@@ -33,15 +86,15 @@ export default function Board() {
     // nextSquares[i] = 'X';
 
     // 解决一个方块上XO可以变化的问题：如果nextSquares[i]不为空，返回
-    if(nextSquares[i]){return;}
+    // if(nextSquares[i]){return;}
 
     // 玩家交替落子
     if(xIsNext){
       nextSquares[i] = 'X';
     }else{nextSquares[i] = 'O';}
-    setSquares(nextSquares);
+    onPlay(nextSquares);
     // 调用该函数，代表state已经改变，会触发使用state的组件及其子组件重新渲染
-    xIsNext = setXIsNext(!xIsNext);//修改状态必须调用set函数
+    // xIsNext = setXIsNext(!xIsNext);//修改状态必须调用set函数
   }
 
   return (
@@ -76,9 +129,9 @@ export default function Board() {
     for(let i=0;i<lines.length;i++){
       const[a,b,c] = lines[i];
       if(squares[a]&&squares[a]===squares[b]&&squares[b]&&squares[c]){
-        return squares[a]
+        return squares[a];
       }
-    }
+    }return null;
   }
 }
 

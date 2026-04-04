@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  // font-family: sans-serif;
+  font-family:cursive;
+  margin: 20px;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: aliceblue;
+  h1 {
+    position: absolute;
+    font-size: 80px;
+    top: 80px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    margin: 0;
+    pointer-events: none; // 避免遮挡点击
+  }
+}
+
+// h1 {
+//   margin-top: 0;
+//   font-size: 22px;
+// }
+
+h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+h4 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+h5 {
+  margin-top: 0;
+  font-size: 14px;
+}
+
+h6 {
+  margin-top: 0;
+  font-size: 12px;
+}
+
+code {
+  font-size: 1.2em;
+}
+
+ul {
+  padding-inline-start: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  margin: 20px;
+  padding: 0;
+}
+
+.square {
+  background: #fff;
+  border: 0px solid #999;
+  float: left;
+  font-size: 50px;
+  font-weight: bold;
+  line-height: 34px;
+  height: 34px;
+  margin-right: -1px;
+  margin-top: -1px;
+  padding: 0;
+  text-align: center;
+  width: 200px;
+  height: 200px;
+}
+
+.board-row:after {
+  clear: both;
+  content: '';
+  display: table;
+}
+
+.status {
+  margin-bottom: 10px;
+}
+.game {
+  display: flex;
+  flex-direction: row;
+}
+
+// 格子背景颜色
+.square-even{
+  background-color: aquamarine;
+}
+.square-odd{
+  background-color: rgb(15, 200, 138);
+}
+
+.game-info {
+  margin-left: 20px;
+  border: 0px;
+  margin-left: 50px;
+  div{
+    font-size: 30px;
+  }
+  ul{
+    li{
+      &:hover {
+        // 鼠标悬停效果，放大1.2倍，颜色有变化
+        transform: scale(1.02);
+        // background: #52c618;
+      }
+      
+      // SCSS得嵌套样式使用&
+      &:active {
+        // 点击效果
+        transform: scale(0.98);
+      }
+      // 里面得按钮
+      button{
+        width: 250px;
+        height: 50px;
+        background-color: rgb(200, 227, 244);
+        border: 0px;
+        font-size: 30px;
+        margin-top: 10px;
+        font-size: bold;
+        border-radius: 5px;
+      }
+    }
+  }
+}
+
+// 点击格子，让交互有反馈
+.square {
+  transition: all 0.2s ease;
+  // 设置光标形状为一个小手指
+  cursor: pointer;
+  
+  &:hover {
+    // 鼠标悬停效果，放大1.2倍，颜色有变化
+    transform: scale(1.02);
+    // background: #52c618;
+  }
+  
+  // SCSS得嵌套样式使用&
+  &:active {
+    // 点击效果
+    transform: scale(0.98);
+  }
+}
+
+
+.game-board{
+  .status{
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 30px;
+    font-weight: bold;
+    // left: 40%;
+    background-color: aliceblue;
+    // position: fixed;
+    height: 40px;
+    width: 100%;
+  }
+
+}

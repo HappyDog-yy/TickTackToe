@@ -78,7 +78,7 @@ function Board({xIsNext,squares,onPlay}) {
 
   function handleClick(i){
     // 点击就立刻检查是否游戏结束
-    if(squares[i] || calcWin(squares)){return;}
+    if(calcWin(squares) || squares[i]){return;}
 
     // 创建数组的副本??为了之后可以撤销，避免数据突变，以后可以重用他们
     const nextSquares = squares.slice();
@@ -128,7 +128,8 @@ function Board({xIsNext,squares,onPlay}) {
 
     for(let i=0;i<lines.length;i++){
       const[a,b,c] = lines[i];
-      if(squares[a]&&squares[a]===squares[b]&&squares[b]&&squares[c]){
+      // FIX：判断逻辑出错导致的胜利方出错
+      if(squares[a]&&squares[a]===squares[b]&&squares[b]===squares[c]){
         return squares[a];
       }
     }return null;
